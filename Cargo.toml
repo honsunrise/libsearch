@@ -1,0 +1,60 @@
+[workspace]
+members = [".", "crates/nsh-search"]
+resolver = "3"
+
+[package]
+name = "libsearch"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.97"
+license = "Apache-2.0"
+description = "Multi-engine embedded (Tantivy, SQLite FTS5, in-memory BM25, HNSW) and remote (Meilisearch, Qdrant) hybrid search library with multilingual CJK tokenization"
+homepage = "https://github.com/honsunrise/libsearch"
+repository = "https://github.com/honsunrise/libsearch"
+keywords = ["search", "tantivy", "fts5", "vector", "hybrid"]
+categories = ["database-implementations", "text-processing"]
+readme = "README.md"
+exclude = [
+  "crates/*",
+  ".github/*",
+  "devenv.*",
+  ".clippy.toml",
+  ".rustfmt.toml",
+  ".taplo.toml",
+  "rust-toolchain.toml",
+]
+
+[features]
+default = ["tantivy", "sqlite-fts5", "memory-bm25", "hnsw", "remote"]
+tantivy = ["dep:tantivy"]
+sqlite-fts5 = ["dep:rusqlite"]
+memory-bm25 = []
+hnsw = []
+remote = ["dep:ureq", "dep:rustls"]
+nsh = ["dep:nsh-core"]
+
+[dependencies]
+nsh-core = { version = "0.11.1", default-features = false, optional = true }
+rusqlite = { version = "0.43", default-features = false, features = [
+  "bundled",
+], optional = true }
+rustls = { version = "0.23", default-features = false, features = [
+  "ring",
+  "std",
+  "tls12",
+], optional = true }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tantivy = { version = "0.26", optional = true }
+ureq = { version = "3", default-features = false, features = [
+  "rustls-no-provider",
+  "rustls-webpki-roots",
+  "json",
+], optional = true }
+
+[dev-dependencies]
+tempfile = "3"
+
+[lints.rust]
+missing_docs = "deny"
+unsafe_code = "forbid"

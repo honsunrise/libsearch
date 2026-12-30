@@ -1,0 +1,52 @@
+[package]
+name = "nsh-search"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.97"
+license = "Apache-2.0"
+description = "Multi-engine local (Tantivy, SQLite FTS5, in-memory BM25, HNSW) and remote (Meilisearch, Qdrant) hybrid search module for Native Shell"
+homepage = "https://github.com/honsunrise/libsearch"
+repository = "https://github.com/honsunrise/libsearch"
+keywords = ["nsh", "nshm", "search", "hybrid", "vector"]
+categories = ["database-implementations", "text-processing"]
+readme = "../../README.md"
+include = [
+  "/src/**",
+  "/tests/**",
+  "/examples/hybrid-search/*.ts",
+  "/examples/hybrid-search/*.tsx",
+  "/examples/hybrid-search/*.json",
+  "/Cargo.toml",
+  "/LICENSE-APACHE",
+  "/nsh.json",
+]
+
+[features]
+default = ["nsh", "tantivy", "sqlite-fts5", "memory-bm25", "remote"]
+nsh = ["dep:nsh-core", "libsearch/nsh"]
+tantivy = ["libsearch/tantivy"]
+sqlite-fts5 = ["libsearch/sqlite-fts5"]
+memory-bm25 = ["libsearch/memory-bm25"]
+remote = ["libsearch/remote"]
+
+[dependencies]
+libsearch = { version = "=0.1.0", path = "../..", default-features = false }
+nsh-core = { version = "0.11.1", default-features = false, optional = true }
+serde = { version = "1", features = ["derive"] }
+
+[dev-dependencies]
+serde_json = "1"
+tempfile = "3"
+
+[target.'cfg(any(target_os = "linux", target_os = "macos", target_os = "windows"))'.dev-dependencies]
+nsh-core = { version = "0.11.1", features = ["declarations"] }
+nsh-engine = { version = "0.11.1", default-features = false }
+nsh-testing = { version = "0.11.1", features = ["bundle"] }
+
+[lints.rust]
+missing_docs = "deny"
+unsafe_code = "forbid"
+
+[[test]]
+name = "examples_e2e"
+required-features = ["nsh", "tantivy", "sqlite-fts5"]

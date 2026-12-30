@@ -1,0 +1,15 @@
+{
+  "name": "nsh-search-hybrid-example",
+  "id": "dev.nsh.search.example.hybrid",
+  "version": "1.0.0",
+  "build": 1,
+  "capabilities": {
+    "windows": true,
+    "application": true
+  },
+  "dependencies": {
+    "nsh-search": {
+      "path": "../.."
+    }
+  }
+}
