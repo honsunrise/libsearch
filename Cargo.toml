@@ -4,12 +4,11 @@ resolver = "3"
 
 [package]
 name = "libsearch"
-version = "0.1.0"
+version = "0.1.1"
 edition = "2024"
-rust-version = "1.97"
+rust-version = "1.101"
 license = "Apache-2.0"
 description = "Multi-engine embedded (Tantivy, SQLite FTS5, in-memory BM25, HNSW) and remote (Meilisearch, Qdrant) hybrid search library with multilingual CJK tokenization"
-homepage = "https://github.com/honsunrise/libsearch"
 repository = "https://github.com/honsunrise/libsearch"
 keywords = ["search", "tantivy", "fts5", "vector", "hybrid"]
 categories = ["database-implementations", "text-processing"]
@@ -34,7 +33,7 @@ remote = ["dep:ureq", "dep:rustls"]
 nsh = ["dep:nsh-core"]
 
 [dependencies]
-nsh-core = { version = "0.11.1", default-features = false, optional = true }
+nsh-core = { version = "0.12.0", default-features = false, optional = true }
 rusqlite = { version = "0.43", default-features = false, features = [
   "bundled",
 ], optional = true }

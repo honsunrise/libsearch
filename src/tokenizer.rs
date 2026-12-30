@@ -470,7 +470,7 @@ fn ends_cvc(bytes: &[u8]) -> bool {
     is_consonant(bytes, n - 1)
         && !is_consonant(bytes, n - 2)
         && is_consonant(bytes, n - 3)
-        && !matches!(last, b'w' | b'x' | b'y')
+        && !matches!(last, b'w'..=b'y')
 }
 
 #[cfg(test)]
